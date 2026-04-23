@@ -4,6 +4,7 @@ import { useState } from "react"
 import { motion, AnimatePresence } from "framer-motion"
 import { Play, Swords, Trophy, Settings, LogOut, Volume2, VolumeX } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { TitleAnimation } from "./TitleAnimation"
 
 interface MainMenuProps {
   onStartRacing: () => void
@@ -143,39 +144,24 @@ export function MainMenu({
 
       {/* Main content */}
       <main className="relative z-10 flex flex-1 flex-col items-center justify-center px-6">
-        {/* Logo/Title */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.5 }}
-          className="mb-16 text-center"
-        >
+        {/* Logo/Title with Animation */}
+        <div className="mb-16 text-center">
           {/* Decorative element */}
           <motion.div
             initial={{ scaleX: 0 }}
             animate={{ scaleX: 1 }}
-            transition={{ delay: 0.3, duration: 0.8 }}
+            transition={{ delay: 2.5, duration: 0.8 }}
             className="mx-auto mb-6 h-px w-32 bg-gradient-to-r from-transparent via-primary to-transparent"
           />
 
-          {/* Title */}
-          <h1 className="relative mb-2">
-            <span
-              className="glitch font-mono text-5xl font-bold tracking-[0.2em] text-foreground md:text-7xl"
-              data-text="BABEL"
-            >
-              BABEL
-            </span>
-          </h1>
-          <p className="font-mono text-lg tracking-[0.5em] text-primary md:text-xl">
-            LEXICON WAR
-          </p>
+          {/* Animated Title */}
+          <TitleAnimation autoPlay={true} />
 
           {/* Decorative element */}
           <motion.div
             initial={{ scaleX: 0 }}
             animate={{ scaleX: 1 }}
-            transition={{ delay: 0.3, duration: 0.8 }}
+            transition={{ delay: 2.5, duration: 0.8 }}
             className="mx-auto mt-6 h-px w-32 bg-gradient-to-r from-transparent via-primary to-transparent"
           />
 
@@ -183,18 +169,18 @@ export function MainMenu({
           <motion.p
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ delay: 0.6 }}
+            transition={{ delay: 2.8 }}
             className="mt-6 font-mono text-xs italic tracking-wider text-muted-foreground"
           >
             &quot;Las palabras no se acaban. Solo cambian de mano.&quot;
           </motion.p>
-        </motion.div>
+        </div>
 
         {/* Menu buttons */}
         <motion.nav
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.4 }}
+          transition={{ delay: 2.5 }}
           className="grid w-full max-w-md gap-3"
         >
           {menuItems.map((item, index) => (
@@ -202,7 +188,7 @@ export function MainMenu({
               key={item.id}
               initial={{ opacity: 0, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 0.5 + index * 0.1 }}
+              transition={{ delay: 2.6 + index * 0.1 }}
             >
               <button
                 onClick={item.onClick}
@@ -271,7 +257,7 @@ export function MainMenu({
       <motion.footer
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ delay: 1 }}
+        transition={{ delay: 3 }}
         className="relative z-10 p-6 text-center"
       >
         <p className="font-mono text-xs text-muted-foreground/40">
